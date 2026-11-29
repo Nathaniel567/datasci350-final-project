@@ -1,0 +1,27 @@
+# Files that never need to enter the build context.
+# Docker sends everything in this folder to the build engine before the
+# first instruction runs. Anything listed here stays out.
+
+# Version control
+.git
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+
+# API keys never enter the image
+.env
+
+# Quarto working files and rendered output
+.quarto/
+*.quarto_ipynb
+report.html
+report_files/
+output/
+
+# Operating system clutter
+.DS_Store
+
+# NOTE: data/raw/ is deliberately absent from this list.
+# The saved snapshot must reach the image, because report.qmd reads it.
