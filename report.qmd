@@ -54,7 +54,13 @@ con.sql("""
 """).df()
 ```
 
-<!-- DATA: describe the data -->
+We pulled our data from the World Bank API, which serves the World Development Indicators (WDI). We used two indicators. The first is female labour force participation (`SL.TLF.CACT.FE.ZS`), the share of women aged 15 and older who are either working or looking for work. The second is the fertility rate (`SP.DYN.TFRT.IN`), the average number of births per woman. The participation figures are modelled estimates from the International Labour Organization (ILO), not direct counts, so for many countries and years they are the ILO's best estimate rather than a measured number.
+
+Our sample covers 217 countries from 2000 to 2023, which gives 5,208 country-years. We also pulled the World Bank's country list to attach a region and an income group to each country. The API sends regional aggregates like "World" alongside real countries, so we used that list to drop them. The income groups are the ones the World Bank assigns today, not the group each country was in back in 2000.
+
+As the table above shows, there are 724 missing values, and all of them are participation values (fertility has none). Almost all come from 30 small states and territories, such as Monaco, Tuvalu and Bermuda, that have no participation data at all, so they drop out of every comparison that uses participation.
+
+Lastly, the data reached this report in one step. We ran `scripts/pull_data.py` once, saved the raw API responses and two tidy CSV files to `data/raw/`, and committed that snapshot. The report reads only those saved files and never calls the API, so it renders the same way every time.
 
 # Methods
 
