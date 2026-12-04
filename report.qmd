@@ -78,7 +78,7 @@ Lastly, the data reached this report in one step. We ran `scripts/pull_data.py` 
 
 ```{python}
 #| label: tbl-region
-#| tbl-cap: "Average female labor force participation (%) and fertility (births per woman) in 2000 and 2023"
+#| tbl-cap: "Average female labor force participation (%) and fertility (births per woman) by region in 2000 and 2023"
 
 region_table = con.sql("""
     SELECT region AS "Region",
@@ -97,15 +97,42 @@ region_table = con.sql("""
 region_table
 ```
 
-Across the seven regions in the table, average fertility fell across all regions between 2000 and 2023, while female labor force participation rate increased in five regions. Latin America & the Caribbean saw the largest participation increase, from 47.2% to 52.1%. Sub-Saharan Africa saw the largest fertility decline, from 5.53 to 4.07 births per woman, while participation rate fell from 59.7% to 58.0%.
+We see that average fertility fell across all regions between 2000 and 2023, while female labor force participation rate increased in five regions. Latin America & the Caribbean saw the largest participation increase, from 47.2% to 52.1%. Sub-Saharan Africa saw the largest fertility decline, from 5.53 to 4.07 births per woman, while participation rate fell from 59.7% to 58.0%.
 
 <!-- VISUALS: fig-trends -->
 
 <!-- VISUALS: paragraph about fig-trends -->
 
-<!-- ANALYSIS: change view + tbl-corr -->
+```{python}
+#| label: tbl-corr
+#| tbl-cap: "Changes in female labor force participation and fertility by income group from 2000 to 2023"
 
-<!-- ANALYSIS: paragraph about tbl-corr -->
+con.sql("""
+    CREATE OR REPLACE VIEW change AS
+    SELECT late.country_code, late.country, late.region, late.income_group,
+      late.female_lfp - early.female_lfp AS d_lfp,
+      late.fertility - early.fertility AS d_fert
+    FROM analysis_panel AS early
+    INNER JOIN analysis_panel AS late
+      ON early.country_code = late.country_code
+    WHERE early.year = 2000
+      AND late.year = 2023
+""")
+
+income_table = con.sql("""
+    SELECT income_group AS "Income group",
+      COUNT(*) AS "Countries",
+      ROUND(AVG(d_lfp), 1) AS "Mean participation change (pp)",
+      ROUND(AVG(d_fert), 2) AS "Mean fertility change (births per woman)"
+    FROM change
+    GROUP BY income_group
+    ORDER BY income_group
+""").df()
+
+income_table
+```
+
+We see that average fertility fell across all four income groups between 2000 and 2023. The decline was largest in the low income group, at 1.74 births per woman, and smallest in the high income group, at 0.38 births per woman. Average female labor force participation fell in the lower middle and low income groups, but increased in the upper middle and high income groups. The low income group had the largest decrease in participation (-5.2 pp) while the high income group had the largest increase in participation (5.4 pp).
 
 <!-- VISUALS: fig-change -->
 
