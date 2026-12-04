@@ -73,6 +73,32 @@ Lastly, the data reached this report in one step. We ran `scripts/pull_data.py` 
 <!-- ANALYSIS: paragraph about tbl-region -->
 
 <!-- VISUALS: fig-trends -->
+```{python}
+#| label: fig-trends
+#| fig-cap: "Regional averages of female labour force participation and fertility, 2000 to 2023. Source: World Bank WDI."
+trends = con.sql("""
+    SELECT region, year,
+           AVG(female_lfp) AS female_lfp,
+           AVG(fertility)  AS fertility
+    FROM panel
+    WHERE female_lfp IS NOT NULL AND fertility IS NOT NULL
+    GROUP BY region, year
+    ORDER BY region, year
+""").df()
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5), sharex=True)
+for region, sub in trends.groupby("region"):
+    ax1.plot(sub["year"], sub["female_lfp"], label=region)
+    ax2.plot(sub["year"], sub["fertility"], label=region)
+ax1.set_title("Female labour force participation (%)")
+ax2.set_title("Fertility rate (births per woman)")
+for ax in (ax1, ax2):
+    ax.set_xlabel("Year")
+    ax.grid(alpha=0.3)
+ax2.legend(fontsize=7, loc="upper right")
+plt.tight_layout()
+plt.show()
+```
 
 <!-- VISUALS: paragraph about fig-trends -->
 
