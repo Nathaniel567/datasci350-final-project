@@ -4,9 +4,8 @@ subtitle: "DATASCI 350: Data Science Computing"
 author:
   - "Nathaniel Schrader"
   - "Aixmar Parra"
-  - "Weiser, John"
-  - "Dominguez, Joseph"
-  - "Kosygin, Andrey"
+  - "John Wei"
+  - "Andrey Kosygin"
 date: today
 lang: en-GB
 format:
@@ -22,7 +21,7 @@ execute:
 
 # Research question
 
-<!-- REGIONS: research question paragraph -->
+Since 2000, has rising female labor force participation gone along with falling fertility, and does that relationship differ by region and income level?
 
 # Data
 
@@ -46,6 +45,15 @@ con.sql("""
 """)
 
 con.sql("""
+    CREATE OR REPLACE VIEW analysis_panel AS
+    SELECT *
+    FROM panel
+    WHERE female_lfp IS NOT NULL
+      AND fertility IS NOT NULL
+      AND NOT (country_code IN ('UKR', 'PSE', 'SDN'))
+""")
+
+con.sql("""
     SELECT COUNT(DISTINCT country_code)               AS countries,
            COUNT(*)                                   AS country_years,
            COUNT(*) FILTER (WHERE female_lfp IS NULL) AS missing_lfp,
@@ -58,7 +66,7 @@ We pulled our data from the World Bank API, which serves the World Development I
 
 Our sample covers 217 countries from 2000 to 2023, which gives 5,208 country-years. We also pulled the World Bank's country list to attach a region and an income group to each country. The API sends regional aggregates like "World" alongside real countries, so we used that list to drop them. The income groups are the ones the World Bank assigns today, not the group each country was in back in 2000.
 
-As the table above shows, there are 724 missing values, and all of them are participation values (fertility has none). Almost all come from 30 small states and territories, such as Monaco, Tuvalu and Bermuda, that have no participation data at all, so they drop out of every comparison that uses participation.
+As the table above shows, there are 724 missing values, and all of them are participation values (fertility has none). Almost all come from 30 small states and territories, such as Monaco, Tuvalu and Bermuda, that have no participation data at all, so they drop out of every comparison that uses participation. Note that some countries that were included in 2000 data were excluded in 2023 as their participation data were missing, so we omitted them from the shared analysis sample so the comparison will use the same countries over time.
 
 Lastly, the data reached this report in one step. We ran `scripts/pull_data.py` once, saved the raw API responses and two tidy CSV files to `data/raw/`, and committed that snapshot. The report reads only those saved files and never calls the API, so it renders the same way every time.
 
@@ -68,9 +76,28 @@ Lastly, the data reached this report in one step. We ran `scripts/pull_data.py` 
 
 # Results
 
-<!-- ANALYSIS: tbl-region -->
+```{python}
+#| label: tbl-region
+#| tbl-cap: "Average female labor force participation (%) and fertility (births per woman) in 2000 and 2023"
 
-<!-- ANALYSIS: paragraph about tbl-region -->
+region_table = con.sql("""
+    SELECT region AS "Region",
+           COUNT(CASE WHEN year = 2000 THEN country_code END) AS "Countries 2000",
+           ROUND(AVG(CASE WHEN year = 2000 THEN female_lfp END), 1) AS "Participation 2000 (%)",
+           ROUND(AVG(CASE WHEN year = 2000 THEN fertility END), 2) AS "Fertility 2000",
+           COUNT(CASE WHEN year = 2023 THEN country_code END) AS "Countries 2023",
+           ROUND(AVG(CASE WHEN year = 2023 THEN female_lfp END), 1) AS "Participation 2023 (%)",
+           ROUND(AVG(CASE WHEN year = 2023 THEN fertility END), 2) AS "Fertility 2023"
+    FROM analysis_panel
+    WHERE year IN (2000, 2023)
+    GROUP BY region
+    ORDER BY region
+""").df()
+
+region_table
+```
+
+Across the seven regions in the table, average fertility fell across all regions between 2000 and 2023, while female labor force participation rate increased in five regions. Latin America & the Caribbean saw the largest participation increase, from 47.2% to 52.1%. Sub-Saharan Africa saw the largest fertility decline, from 5.53 to 4.07 births per woman, while participation rate fell from 59.7% to 58.0%.
 
 <!-- VISUALS: fig-trends -->
 
