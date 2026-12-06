@@ -107,8 +107,7 @@ trends = con.sql("""
     SELECT region, year,
            AVG(female_lfp) AS female_lfp,
            AVG(fertility)  AS fertility
-    FROM panel
-    WHERE female_lfp IS NOT NULL AND fertility IS NOT NULL
+    FROM analysis_panel
     GROUP BY region, year
     ORDER BY region, year
 """).df()
@@ -160,9 +159,30 @@ income_table
 
 We see that average fertility fell across all four income groups between 2000 and 2023. The decline was largest in the low income group, at 1.74 births per woman, and smallest in the high income group, at 0.38 births per woman. Average female labor force participation fell in the lower middle and low income groups, but increased in the upper middle and high income groups. The low income group had the largest decrease in participation (-5.2 pp) while the high income group had the largest increase in participation (5.4 pp).
 
-<!-- VISUALS: fig-change -->
+```{python}
+#| label: fig-change
+#| fig-cap: "Change from 2000 to 2023 in each country, coloured by current World Bank income group. The legend gives the correlation between the two changes within each group. Source: World Bank WDI."
+change = con.sql("SELECT * FROM change").df()
 
-<!-- VISUALS: paragraph about fig-change -->
+order = ["Low income", "Lower middle income", "Upper middle income", "High income"]
+fig, ax = plt.subplots(figsize=(7, 5))
+for group in order:
+    sub = change[change["income_group"] == group]
+    r = sub["d_lfp"].corr(sub["d_fert"])
+    ax.scatter(sub["d_lfp"], sub["d_fert"], label=f"{group} (r = {r:.2f})", alpha=0.7, s=20)
+ax.axhline(0, color="grey", lw=0.8)
+ax.axvline(0, color="grey", lw=0.8)
+ax.set_xlabel("Change in female labour force participation (percentage points)")
+ax.set_ylabel("Change in fertility rate (births per woman)")
+ax.legend(title="Income group (current)")
+ax.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+@fig-trends follows the regional averages year by year. The fertility fell in every region, most steeply in Sub-Saharan Africa (from 5.53 to 4.07 births per woman) and South Asia (3.15 to 1.86). While in  Europe andCentral Asia started low and barely moved (1.67 to 1.62). Female labor force participation, describes a less uniform story. It rose clearly in Latin America and the Caribbean (47.2% to 52.1%) and in the Middle East, North Africa, Afghanistan and Pakistan (24.5% to 28.6%). Yet, the latter remains far below every other region. Elsewhere it was nearly flat, and in Sub-Saharan Africa it fell slightly. Most regions show a dip in participation in 2020, sharpest in Latin America and the Caribbean, which fell by more than three points before largely recovering by 2023. This likely reflects the COVID-19 pandemic, rather than a longer-term shift.
+
+Additionally in @fig-change, it shows each country's change in female labor force participation between 2000 and 2023 against its change in fertility over the same period. Nearly every country sits below the horizontal line, so fertility fell almost everywhere, whether participation rose or fell. The income groups separate along the horizontal axis: high-income and upper-middle-income countries mostly moved to the right, with participation rising, while many low-income and lower-middle-income countries moved to the left. Within each group, the link between the two changes is weak to moderate. The correlations in the legend range from -0.36 to 0.13. The clearest negative relationship is in the high-income group, where countries with larger gains in participation tended to see larger falls in fertility. In the low-income group the correlation is weakly positive and in the two middle-income groups it is close to zero. These patterns describe differences between countries as they do not show that changes in women's work caused, changes in fertility, or the reverse.
 
 <!-- REGIONS: tbl-within + fig-within -->
 
