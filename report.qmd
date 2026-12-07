@@ -101,7 +101,7 @@ We see that average fertility fell across all regions between 2000 and 2023, whi
 
 ```{python}
 #| label: fig-trends
-#| fig-cap: "Regional averages of female labour force participation and fertility, 2000 to 2023. Source: World Bank WDI."
+#| fig-cap: "Regional averages of female labor force participation and fertility, 2000 to 2023. Source: World Bank WDI."
 trends = con.sql("""
     SELECT region, year,
            AVG(female_lfp) AS female_lfp,
@@ -115,7 +115,7 @@ fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5), sharex=True)
 for region, sub in trends.groupby("region"):
     ax1.plot(sub["year"], sub["female_lfp"], label=region)
     ax2.plot(sub["year"], sub["fertility"], label=region)
-ax1.set_title("Female labour force participation (%)")
+ax1.set_title("Female labor force participation (%)")
 ax2.set_title("Fertility rate (births per woman)")
 for ax in (ax1, ax2):
     ax.set_xlabel("Year")
@@ -171,7 +171,7 @@ for group in order:
     ax.scatter(sub["d_lfp"], sub["d_fert"], label=f"{group} (r = {r:.2f})", alpha=0.7, s=20)
 ax.axhline(0, color="grey", lw=0.8)
 ax.axvline(0, color="grey", lw=0.8)
-ax.set_xlabel("Change in female labour force participation (percentage points)")
+ax.set_xlabel("Change in female labor force participation (percentage points)")
 ax.set_ylabel("Change in fertility rate (births per woman)")
 ax.legend(title="Income group (current)")
 ax.grid(alpha=0.3)
