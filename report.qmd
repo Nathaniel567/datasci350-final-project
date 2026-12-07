@@ -192,7 +192,9 @@ Additionally in @fig-change, it shows each country's change in female labor forc
 
 # Limitations
 
-<!-- QA: limitations -->
+Our results describe patterns, and a few limits affect how far they can be pushed. The first is the data itself. The participation figures are modelled ILO estimates, not direct counts, so for many countries and years we are comparing the ILO's best guess rather than a measured number. Countries also count work differently, especially unpaid family work like helping on a family farm, so some of the gaps between regions in @tbl-region could come from how work is measured rather than from real differences in women's work. Additionally, 30 small states and territories (such as Monaco, Tuvalu and Bermuda) have no participation data at all, so they drop out of every comparison and our sample leans toward larger countries.
+Our own design choices matter too. The income groups are the ones the World Bank assigns today, so a country that moved up from low income since 2000 sits in its 2023 group for the whole period, which could blur the differences in @tbl-corr and @fig-change. Every average is also unweighted, so a small island counts as much as India. This means the regional numbers describe the typical country, not the typical woman. Lastly, comparing only 2000 and 2023 hides what happened in between. @fig-trends shows a dip in 2020 (more than three points in Latin America and the Caribbean) that most likely came from COVID-19, and a country could rise and fall back and still look flat in our tables.
+The biggest limit is that none of this shows causation. More women working could lower fertility, but having fewer children could also free women to work, and both could follow rising education, urbanisation and income. The weak correlations in @fig-change (from -0.36 to 0.13) fit any of these stories. Overall, our results show where participation and fertility moved together, but not why.
 
 # Conclusion
 
