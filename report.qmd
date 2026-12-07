@@ -72,7 +72,11 @@ Lastly, the data reached this report in one step. We ran `scripts/pull_data.py` 
 
 # Methods
 
-<!-- ANALYSIS: describe the method -->
+To answer our research question, we used the World Bank World Development indicators for female labor force participation and fertility from the years 2000 to 2023, and assigned a region and an income group to each country in the dataset. We dropped observations that were missing either indicators from those years, leaving us with 184 countries that had non-missing values for both indicators in all 24 years.
+
+For the regional comparison, we calculated the average female labor force participation rate and fertility rate for each region in 2000 and 2023. We gave each country equal weight and plotted the regional averages for every year to visualize how each indicator changed between the years.
+
+For the income group comparison, we subtracted the country's 2000 value from its 2023 value. We measured participation changes in percentage points and fertility changes in births per woman, and grouped the countries using the World Bank income classifications. Within each group, we calculated the mean change in each indicator and the Pearson correlation. A negative correlation would indicate that countries with larger participation increases usually have larger fertility declines. Lastly, the scatterplot shows the paired changes for each country.
 
 # Results
 
@@ -97,7 +101,7 @@ region_table = con.sql("""
 region_table
 ```
 
-We see that average fertility fell across all regions between 2000 and 2023, while female labor force participation rate increased in five regions. Latin America & the Caribbean saw the largest participation increase, from 47.2% to 52.1%. Sub-Saharan Africa saw the largest fertility decline, from 5.53 to 4.07 births per woman, while participation rate fell from 59.7% to 58.0%.
+We see in @tbl-region, average fertility fell across all regions between 2000 and 2023, while female labor force participation rate increased in five regions. Latin America & the Caribbean saw the largest participation increase, from 47.2% to 52.1%. Sub-Saharan Africa saw the largest fertility decline, from 5.53 to 4.07 births per woman, while participation rate fell from 59.7% to 58.0%.
 
 ```{python}
 #| label: fig-trends
@@ -147,7 +151,8 @@ income_table = con.sql("""
     SELECT income_group AS "Income group",
       COUNT(*) AS "Countries",
       ROUND(AVG(d_lfp), 1) AS "Mean participation change (pp)",
-      ROUND(AVG(d_fert), 2) AS "Mean fertility change (births per woman)"
+      ROUND(AVG(d_fert), 2) AS "Mean fertility change (births per woman)",
+      ROUND(CORR(d_lfp, d_fert), 2) AS "Correlation"
     FROM change
     GROUP BY income_group
     ORDER BY income_group
@@ -156,7 +161,7 @@ income_table = con.sql("""
 income_table
 ```
 
-We see that average fertility fell across all four income groups between 2000 and 2023. The decline was largest in the low income group, at 1.74 births per woman, and smallest in the high income group, at 0.38 births per woman. Average female labor force participation fell in the lower middle and low income groups, but increased in the upper middle and high income groups. The low income group had the largest decrease in participation (-5.2 pp) while the high income group had the largest increase in participation (5.4 pp).
+We see in @tbl-corr, average fertility fell in all four income groups between 2000 and 2023. The decline was largest in the low income group, at 1.74 births per woman, and smallest in the high income group, at 0.38 births per woman. Average female labor force participation fell in the lower middle and low income groups, but increased in the upper middle and high income groups. The low income group had the largest decrease in participation (-5.2 pp) while the high income group had the largest increase in participation (5.4 pp). Across countries within each income group, the two changes had the strongest negative correlation in the high income group (−0.36) and a weak positive correlation in the low income group (0.13).
 
 ```{python}
 #| label: fig-change
