@@ -72,7 +72,7 @@ Lastly, the data reached this report in one step. We ran `scripts/pull_data.py` 
 
 # Methods
 
-To answer our research question, we used the World Bank World Development indicators for female labor force participation and fertility from the years 2000 to 2023, and assigned a region and an income group to each country in the dataset. We dropped observations that were missing either indicators from those years, leaving us with 184 countries that had non-missing values for both indicators in all 24 years.
+To answer our research question, we used the World Bank World Development indicators for female labor force participation and fertility from the years 2000 to 2023, and assigned a region and an income group to each country in the dataset. We dropped observations that were missing either indicator from those years, leaving us with 184 countries that had non-missing values for both indicators in all 24 years.
 
 For the regional comparison, we calculated the average female labor force participation rate and fertility rate for each region in 2000 and 2023. We gave each country equal weight and plotted the regional averages for every year to visualize how each indicator changed between the years.
 
@@ -129,7 +129,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-@fig-trends follows the regional averages year by year. The fertility fell in every region, most steeply in Sub-Saharan Africa (from 5.53 to 4.07 births per woman) and South Asia (3.15 to 1.86). While in Europe and Central Asia started low and barely moved (1.67 to 1.62). Female labor force participation, describes a less uniform story. It rose clearly in Latin America and the Caribbean (47.2% to 52.1%) and in the Middle East, North Africa, Afghanistan and Pakistan (24.5% to 28.6%). Yet, the latter remains far below every other region. Elsewhere it was nearly flat, and in Sub-Saharan Africa it fell slightly. Most regions show a dip in participation in 2020, sharpest in Latin America and the Caribbean, which fell by more than three points before largely recovering by 2023. This likely reflects the COVID-19 pandemic, rather than a longer-term shift.
+@fig-trends follows the regional averages year by year. Fertility rates fell in every region, most steeply in Sub-Saharan Africa (from 5.53 to 4.07 births per woman) and South Asia (3.15 to 1.86). While in Europe and Central Asia started low and barely moved (1.67 to 1.62). Female labor force participation, describes a less uniform story. It rose clearly in Latin America and the Caribbean (47.2% to 52.1%) and in the Middle East, North Africa, Afghanistan and Pakistan (24.5% to 28.6%). Yet, the latter remains far below every other region. Elsewhere it was nearly flat, and in Sub-Saharan Africa it fell slightly. Most regions show a dip in participation in 2020, sharpest in Latin America and the Caribbean, which fell by more than three points before largely recovering by 2023. This likely reflects the COVID-19 pandemic, rather than a longer-term shift.
 
 ```{python}
 #| label: tbl-corr
@@ -188,7 +188,7 @@ Additionally in @fig-change, it shows each country's change in female labor forc
 
 ```{python}
 #| label: tbl-within
-#| tbl-cap: "Within country correlation between female labor force participation and fertility from 2000 to 2023, summarised by region. Based on countries with at least 20 years of both indicators."
+#| tbl-cap: "Within country correlation between female labor force participation and fertility from 2000 to 2023, summarised by region. Based on countries with all 24 years of both indicators."
 con.sql("""
     CREATE VIEW within_country AS
     SELECT country_code, country, region,
@@ -257,13 +257,13 @@ To go further, we would need data on the things that could drive both trends, li
 
 # Use of AI
 
-We used Claude  in several parts of this project. Claude drafted the first versions of the data pull script. We then ran that code ourselves, checked the output against the data, and changed it where we needed to (for example, building a shared analysis sample so the same countries appear in 2000 and 2023, and reformatting the tables and figures). Claude Code also helped with the project setup: it drafted the README, walked us through testing the Docker build from a clean clone. 
+We used Claude in several parts of this project. Claude drafted the first versions of the data pull script. We then ran that code ourselves, checked the output against the data, and changed it where we needed to (for example, building a shared analysis sample so the same countries appear in 2000 and 2023, and reformatting the tables and figures). It helped us find SQL commands and source documentation that we could use for data visualization. Claude Code also helped with the project setup: it drafted the README, walked us through testing the Docker build from a clean clone. 
 
 # Contribution statement
 
-Our group has four members
+Our group has four members.
 
 - **Nathaniel Schrader:** I pulled the World Bank data, set up the report skeleton and data loading, and wrote the Data section and the Conclusion. I also did container and QA testing.
 - **John Wei:** I built the regional summary table and the change-by-income table with correlations, and I wrote the Methods section and the text explaining both tables. 
-- **Aixmar Parra:** made the regional trend figure and the change scatter plot, and I wrote the text interpreting both figures.
+- **Aixmar Parra:** I made the regional trend figure and the change scatter plot, and I wrote the text interpreting both figures.
 - **Andrey Kosygin:** I built the within-country correlation table and figure, and then I wrote the interpretation of that figure, and the opening research question paragraph.
