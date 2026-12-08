@@ -257,8 +257,13 @@ To go further, we would need data on the things that could drive both trends, li
 
 # Use of AI
 
-<!-- QA: AI note -->
+We used Claude  in several parts of this project. Claude drafted the first versions of the data pull script. We then ran that code ourselves, checked the output against the data, and changed it where we needed to (for example, building a shared analysis sample so the same countries appear in 2000 and 2023, and reformatting the tables and figures). Claude Code also helped with the project setup: it drafted the README, walked us through testing the Docker build from a clean clone. 
 
 # Contribution statement
 
-<!-- QA: contribution statement -->
+Our group has four members
+
+- **Nathaniel Schrader:** I pulled the World Bank data, set up the report skeleton and data loading, and wrote the Data section and the Conclusion. I also did container and QA testing.
+- **John Wei:** I built the regional summary table and the change-by-income table with correlations, and I wrote the Methods section and the text explaining both tables. 
+- **Aixmar Parra:** made the regional trend figure and the change scatter plot, and I wrote the text interpreting both figures.
+- **Andrey Kosygin:** I built the within-country correlation table and figure, and then I wrote the interpretation of that figure, and the opening research question paragraph.
