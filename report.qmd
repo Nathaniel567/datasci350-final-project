@@ -247,7 +247,7 @@ plt.show()
 
 # Conclusion
 
-So, has rising female labour force participation gone along with falling fertility since 2000? Only partly. Fertility fell in almost every country, but participation did not rise everywhere. On average it rose in high income (+5.4 points) and upper middle income countries (+2.5 points), but fell in low income countries (-5.2 points), which are also where fertility fell the most. Across countries, the link between the two changes is weak, with correlations from -0.36 to 0.13.
+So, has rising female labor force participation gone along with falling fertility since 2000? Only partly. Fertility fell in almost every country, but participation did not rise everywhere. On average it rose in high income (+5.4 points) and upper middle income countries (+2.5 points), but fell in low income countries (-5.2 points), which are also where fertility fell the most. Across countries, the link between the two changes is weak, with correlations from -0.36 to 0.13.
 
 The answer does differ by region and income group. The clearest case of the two moving in opposite directions is Latin America and the Caribbean, where participation rose from 47.2% to 52.1% and the median within-country correlation is -0.54. The Middle East, North Africa, Afghanistan and Pakistan region shows the same pattern more weakly (-0.27). Elsewhere the link is close to zero, and in Sub-Saharan Africa fertility fell sharply while participation slipped. By income, the high income group shows the clearest negative relationship, while the low income group is weakly positive.
 
