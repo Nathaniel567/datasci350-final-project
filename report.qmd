@@ -186,7 +186,29 @@ plt.show()
 
 Additionally in @fig-change, it shows each country's change in female labor force participation between 2000 and 2023 against its change in fertility over the same period. Nearly every country sits below the horizontal line, so fertility fell almost everywhere, whether participation rose or fell. The income groups separate along the horizontal axis: high-income and upper-middle-income countries mostly moved to the right, with participation rising, while many low-income and lower-middle-income countries moved to the left. Within each group, the link between the two changes is weak to moderate. The correlations in the legend range from -0.36 to 0.13. The clearest negative relationship is in the high-income group, where countries with larger gains in participation tended to see larger falls in fertility. In the low-income group the correlation is weakly positive and in the two middle-income groups it is close to zero. These patterns describe differences between countries as they do not show that changes in women's work caused, changes in fertility, or the reverse.
 
-<!-- REGIONS: tbl-within + fig-within -->
+```{python}
+#| label: tbl-within
+#| tbl-cap: "Within country correlation between female labour force participation and fertility from 2000 to 2023, summarised by region. Based on countries with at least 20 years of both indicators."
+con.sql("""
+    CREATE VIEW within_country AS
+    SELECT country_code, country, region,
+           COUNT(*) AS years,
+           CORR(female_lfp, fertility) AS r
+    FROM analysis_panel
+    GROUP BY country_code, country, region
+    HAVING COUNT(*) >= 20
+""")
+
+con.sql("""
+    SELECT region,
+           COUNT(*) AS countries,
+           ROUND(MEDIAN(r), 2) AS median_r,
+           ROUND(100 * AVG(CASE WHEN r < 0 THEN 1 ELSE 0 END)) AS pct_negative
+    FROM within_country
+    GROUP BY region
+    ORDER BY median_r
+""").df()
+```
 
 <!-- REGIONS: paragraph about fig-within -->
 
