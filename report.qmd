@@ -62,7 +62,7 @@ con.sql("""
 """).df()
 ```
 
-We pulled our data from the World Bank API, which serves the World Development Indicators (WDI). We used two indicators. The first is female labour force participation (`SL.TLF.CACT.FE.ZS`), the share of women aged 15 and older who are either working or looking for work. The second is the fertility rate (`SP.DYN.TFRT.IN`), the average number of births per woman. The participation figures are modelled estimates from the International Labour Organization (ILO), not direct counts, so for many countries and years they are the ILO's best estimate rather than a measured number.
+We pulled our data from the World Bank API, which serves the World Development Indicators (WDI). We used two indicators. The first is female labor force participation (`SL.TLF.CACT.FE.ZS`), the share of women aged 15 and older who are either working or looking for work. The second is the fertility rate (`SP.DYN.TFRT.IN`), the average number of births per woman. The participation figures are modelled estimates from the International Labour Organization (ILO), not direct counts, so for many countries and years they are the ILO's best estimate rather than a measured number.
 
 Our sample covers 217 countries from 2000 to 2023, which gives 5,208 country-years. We also pulled the World Bank's country list to attach a region and an income group to each country. The API sends regional aggregates like "World" alongside real countries, so we used that list to drop them. The income groups are the ones the World Bank assigns today, not the group each country was in back in 2000.
 
@@ -129,7 +129,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-@fig-trends follows the regional averages year by year. The fertility fell in every region, most steeply in Sub-Saharan Africa (from 5.53 to 4.07 births per woman) and South Asia (3.15 to 1.86). While in  Europe andCentral Asia started low and barely moved (1.67 to 1.62). Female labor force participation, describes a less uniform story. It rose clearly in Latin America and the Caribbean (47.2% to 52.1%) and in the Middle East, North Africa, Afghanistan and Pakistan (24.5% to 28.6%). Yet, the latter remains far below every other region. Elsewhere it was nearly flat, and in Sub-Saharan Africa it fell slightly. Most regions show a dip in participation in 2020, sharpest in Latin America and the Caribbean, which fell by more than three points before largely recovering by 2023. This likely reflects the COVID-19 pandemic, rather than a longer-term shift.
+@fig-trends follows the regional averages year by year. The fertility fell in every region, most steeply in Sub-Saharan Africa (from 5.53 to 4.07 births per woman) and South Asia (3.15 to 1.86). While in Europe and Central Asia started low and barely moved (1.67 to 1.62). Female labor force participation, describes a less uniform story. It rose clearly in Latin America and the Caribbean (47.2% to 52.1%) and in the Middle East, North Africa, Afghanistan and Pakistan (24.5% to 28.6%). Yet, the latter remains far below every other region. Elsewhere it was nearly flat, and in Sub-Saharan Africa it fell slightly. Most regions show a dip in participation in 2020, sharpest in Latin America and the Caribbean, which fell by more than three points before largely recovering by 2023. This likely reflects the COVID-19 pandemic, rather than a longer-term shift.
 
 ```{python}
 #| label: tbl-corr
@@ -184,11 +184,11 @@ plt.tight_layout()
 plt.show()
 ```
 
-Additionally in @fig-change, it shows each country's change in female labor force participation between 2000 and 2023 against its change in fertility over the same period. Nearly every country sits below the horizontal line, so fertility fell almost everywhere, whether participation rose or fell. The income groups separate along the horizontal axis: high-income and upper-middle-income countries mostly moved to the right, with participation rising, while many low-income and lower-middle-income countries moved to the left. Within each group, the link between the two changes is weak to moderate. The correlations in the legend range from -0.36 to 0.13. The clearest negative relationship is in the high-income group, where countries with larger gains in participation tended to see larger falls in fertility. In the low-income group the correlation is weakly positive and in the two middle-income groups it is close to zero. These patterns describe differences between countries as they do not show that changes in women's work caused, changes in fertility, or the reverse.
+Additionally in @fig-change, it shows each country's change in female labor force participation between 2000 and 2023 against its change in fertility over the same period. Nearly every country sits below the horizontal line, so fertility fell almost everywhere, whether participation rose or fell. The income groups separate along the horizontal axis: high-income and upper-middle-income countries mostly moved to the right, with participation rising, while many low-income and lower-middle-income countries moved to the left. Within each group, the link between the two changes is weak to moderate. The correlations in the legend range from -0.36 to 0.13. The clearest negative relationship is in the high-income group, where countries with larger gains in participation tended to see larger falls in fertility. In the low-income group the correlation is weakly positive and in the two middle-income groups it is close to zero. These patterns describe differences between countries as they do not show that changes in women's work caused changes in fertility, or the reverse.
 
 ```{python}
 #| label: tbl-within
-#| tbl-cap: "Within country correlation between female labour force participation and fertility from 2000 to 2023, summarised by region. Based on countries with at least 20 years of both indicators."
+#| tbl-cap: "Within country correlation between female labor force participation and fertility from 2000 to 2023, summarised by region. Based on countries with at least 20 years of both indicators."
 con.sql("""
     CREATE VIEW within_country AS
     SELECT country_code, country, region,
@@ -212,7 +212,7 @@ con.sql("""
 
 ```{python}
 #| label: fig-within
-#| fig-cap: "Each dot is one country's correlation between its female labour force participation and its fertility rate from 2000 to 2023. Source: World Bank WDI."
+#| fig-cap: "Each dot is one country's correlation between its female labor force participation and its fertility rate from 2000 to 2023. Source: World Bank WDI."
 import numpy as np
 
 within = con.sql("SELECT * FROM within_country").df()
