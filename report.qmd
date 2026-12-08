@@ -200,14 +200,43 @@ con.sql("""
 """)
 
 con.sql("""
-    SELECT region,
-           COUNT(*) AS countries,
-           ROUND(MEDIAN(r), 2) AS median_r,
-           ROUND(100 * AVG(CASE WHEN r < 0 THEN 1 ELSE 0 END)) AS pct_negative
+    SELECT region AS "Region",
+           COUNT(*) AS "Countries",
+           ROUND(MEDIAN(r), 2) AS "Median correlation",
+           CAST(ROUND(100 * AVG(CASE WHEN r < 0 THEN 1 ELSE 0 END)) AS INTEGER) AS "Countries with negative correlation (%)"
     FROM within_country
     GROUP BY region
-    ORDER BY median_r
+    ORDER BY MEDIAN(r)
 """).df()
+```
+
+```{python}
+#| label: fig-within
+#| fig-cap: "Each dot is one country's correlation between its female labour force participation and its fertility rate from 2000 to 2023. Source: World Bank WDI."
+import numpy as np
+
+within = con.sql("SELECT * FROM within_country").df()
+
+medians = within.groupby("region")["r"].median().sort_values(ascending=False)
+regions = list(medians.index)
+counts = within["region"].value_counts()
+
+rng = np.random.default_rng(350) 
+
+fig, ax = plt.subplots(figsize=(8, 4.5))
+for i, region in enumerate(regions):
+    r = within.loc[within["region"] == region, "r"]
+    y = i + rng.uniform(-0.18, 0.18, len(r)) 
+    ax.scatter(r, y, s=20, alpha=0.7)
+    ax.plot([medians[region]] * 2, [i - 0.3, i + 0.3], color="black", lw=2)
+ax.axvline(0, color="grey", lw=0.8)
+ax.set_yticks(range(len(regions)))
+ax.set_yticklabels([f"{reg} (n = {counts[reg]})" for reg in regions], fontsize=8)
+ax.set_xlabel("Correlation between participation and fertility within each country")
+ax.set_xlim(-1, 1)
+ax.grid(axis="x", alpha=0.3)
+plt.tight_layout()
+plt.show()
 ```
 
 <!-- REGIONS: paragraph about fig-within -->
