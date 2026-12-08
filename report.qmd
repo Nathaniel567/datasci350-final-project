@@ -21,7 +21,7 @@ execute:
 
 # Research question
 
-Since 2000, has rising female labor force participation gone along with falling fertility, and does that relationship differ by region and income level?
+Since 2000, has rising female labor force participation corresponded with falling fertility, and does that relationship differ by region and income level? This question matters because both trends shape how economies grow and how populations age, and many policies, such as childcare and parental leave, assume that more women working necessarily means fewer children being born. Using World Bank data for 184 countries from 2000 to 2023, we looked at this in two ways: by comparing countries with each other, and by following each country over time. Our results show that fertility fell nearly everywhere, but participation rose mainly in richer countries, and the two moved in opposite directions most clearly within Latin America & the Caribbean and the Middle East, North Africa, Afghanistan & Pakistan.
 
 # Data
 
@@ -239,7 +239,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-<!-- REGIONS: paragraph about fig-within -->
+The earlier results compared countries with each other, which brings in differences such as culture, wealth and policy. @tbl-within and @fig-within avoid this by comparing each country with itself instead. For every country, we correlated its participation and fertility across the 24 years, from 2000 to 2023; a negative value means the two moved in opposite directions. The clearest pattern we found was in Latin America & the Caribbean, where the median correlation is −0.54 and 77% of countries are negative, followed by the Middle East, North Africa, Afghanistan & Pakistan (−0.27, 64%). In both regions the within country link is stronger than any of the between country correlations in @tbl-corr, which ranged from −0.36 to 0.13. Otherwise, the median is close to zero and the dots spread across almost the full range, with Sub-Saharan Africa splitting into clusters at both ends, so no pattern can be truly established. North America's median of 0.66 relies on only two countries so it's not very representative. Our results don't mean that one factor caused the other, particularly because fertility fell steadily in most countries over this period; therefore, almost any indicator that rose during the same time, such as education or income, would produce a negative correlation, even if the two had no real connection.
 
 # Limitations
 
