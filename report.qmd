@@ -21,7 +21,7 @@ execute:
 
 # Research question
 
-Since 2000, has rising female labor force participation gone along with falling fertility, and does that relationship differ by region and income level?
+Since 2000, has rising female labor force participation corresponded with falling fertility, and does that relationship differ by region and income level? This question matters because both trends shape how economies grow and how populations age, and many policies, such as childcare and parental leave, assume that more women working necessarily means fewer children being born. Using World Bank data for 184 countries from 2000 to 2023, we looked at this in two ways: by comparing countries with each other, and by following each country over time. Our results show that fertility fell nearly everywhere, but participation rose mainly in richer countries, and the two moved in opposite directions most clearly within Latin America & the Caribbean and the Middle East, North Africa, Afghanistan & Pakistan.
 
 # Data
 
